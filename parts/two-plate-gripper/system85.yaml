@@ -1,0 +1,56 @@
+system85: 1
+kind: assembly
+title: Two-plate robot gripper
+summary: The geared gripper on a 9 g servo, for a robot of two 11 × 19 plates with the Nezha motors between them. A block between the plates holds it, at one of three heights.
+status: proven
+kits: [nezha]
+group: grippers
+facts:
+  - { label: Motor, value: 9 g micro servo }
+  - { label: Fits, value: "Two 11 × 19 plates, 3 units apart" }
+  - { label: Heights, value: "Cube jaws 16.4, 8.4 or 0.4 mm off the ground (level, low, front post)" }
+  - { label: Stands on, value: An EV3 ball caster ahead of the jaws }
+tags: [gripper, servo]
+hardware:
+  - { item: "9 g micro servo, with its two tab screws", count: 1 }
+  - { item: "Cross axle, 3 units long", count: 1 }
+  - { item: EV3 ball caster, count: 1 }
+  - { item: "Friction pins, 2 units long", count: 31 }
+  - { item: Glue }
+uses:
+  - bought/servo-9g
+  - bought/ev3-ball-caster
+source: src/two_plate.scad
+pieces:
+  # in place on the robot: the level stance with the can jaws, as on the Gripper robot in photos/
+  - { id: frame, label: 9 g frame, note: "A floor of pin holes with the servo standing on it", stl: assembly/frame.stl, colour: "#8e5bd6",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: frame } } }
+  - { id: block, label: Mount block, note: Pins up into the top plate's front three rows, stl: assembly/block.stl, colour: "#8e5bd6",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: block } } }
+  - { id: post, label: Caster post, note: The level post, stl: assembly/post.stl, colour: "#8e5bd6",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: post } } }
+  - { id: spline_arm, label: Driven gear arm, note: Presses onto the servo's spline, stl: assembly/spline_arm.stl, colour: "#c8202a",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: spline_arm } } }
+  - { id: idler_arm, label: Idler gear arm, note: Turns on the axle, stl: assembly/idler_arm.stl, colour: "#c8202a",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: idler_arm } } }
+  - { id: can_left, label: "Can jaw, left", item: parts/gripper-jaws, stl: assembly/left_ext.stl, colour: "#f39a2b",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: left_ext } } }
+  - { id: can_right, label: "Can jaw, right", item: parts/gripper-jaws, stl: assembly/right_ext.stl, colour: "#f39a2b",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: right_ext } } }
+  - { id: servo, label: 9 g servo, bought: bought/servo-9g, stl: assembly/servo.stl, colour: "#333333",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: servo } } }
+  - { id: caster, label: EV3 ball caster, bought: bought/ev3-ball-caster, stl: assembly/caster.stl, colour: "#7d858d",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: caster } } }
+  - { id: axle, label: Cross axle, note: 3 units long, hardware: true, stl: assembly/axle.stl, colour: "#222222",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: axle } } }
+  - { id: pins, label: Friction pins, note: 2 units long, hardware: true, stl: assembly/pins.stl, colour: "#444444",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: pins } } }
+prints:
+  - { title: 9 g frame, set: Frame, stl: [stl/9g_frame.stl], count: 1, note: Prints on its back wall }
+  - { title: Mount block, set: Mount, stl: [stl/two_plate_block.stl], count: 1, note: Prints flat }
+  - { title: Level post, set: "Caster post (print one)", stl: [stl/post_level.stl], count: 1, note: Cube jaws 16.4 mm off the ground }
+  - { title: Low post, set: "Caster post (print one)", stl: [stl/post_low.stl], count: 1, note: Cube jaws 8.4 mm off the ground }
+  - { title: Front post, set: "Caster post (print one)", stl: [stl/post_front.stl], count: 1, note: "Cube jaws 0.4 mm off the ground; not for the can jaws" }
+  - { title: Driven gear arm, set: Gear arms, stl: [stl/9g_spline_arm.stl], count: 1 }
+  - { title: Idler gear arm, set: Gear arms, stl: [stl/idler_arm.stl], count: 1 }
+  - { title: A pair of jaws, set: Jaws, item: parts/gripper-jaws, note: "Any pair; the can jaws are the ones in the photos" }

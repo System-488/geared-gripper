@@ -1,0 +1,14 @@
+system85: 1
+kind: bought
+title: 9 g micro servo
+summary: A stand-in for the common 9 g micro servo (the blue SG90 size), for designing frames and mounts around it.
+status: draft
+maker: Various
+measured: true
+facts:
+  - { label: Case, value: "22.85 × 12.35 mm, 22.2 mm to the top of the case" }
+  - { label: Tabs, value: "32.45 mm end to end, holes 27.75 mm apart" }
+  - { label: Spline, value: "4.5 mm, 5.375 mm off the case's centre" }
+source: src/servo_9g.scad
+pieces:
+  - { id: servo, label: 9 g servo, stl: stl/servo.stl, model: { scad: src/servo_9g.scad } }

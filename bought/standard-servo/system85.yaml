@@ -1,0 +1,11 @@
+system85: 1
+kind: bought
+title: Standard servo
+summary: A stand-in for a standard-size hobby servo, for designing frames and mounts around it.
+status: draft
+maker: Various
+measured: false
+facts:
+  - { label: Case, value: "40 × 20 mm, 35 mm high, as the frame allows for" }
+pieces:
+  - { id: servo, label: Standard servo, stl: stl/servo.stl }

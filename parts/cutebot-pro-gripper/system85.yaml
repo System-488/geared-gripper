@@ -1,0 +1,58 @@
+system85: 1
+kind: assembly
+title: Cutebot Pro gripper
+summary: The geared gripper on a 9 g servo, on the front of the Cutebot Pro. A tab screws to the nose's two bosses, and an EV3 ball caster on a post holds it level.
+status: draft
+kits: [cutebot-pro]
+group: grippers
+facts:
+  - { label: Motor, value: 9 g micro servo }
+  - { label: Fits, value: "ELECFREAKS Cutebot Pro, on the two bosses on its nose" }
+  - { label: Height, value: Cube jaws 4.0 mm off the ground }
+  - { label: Stands on, value: An EV3 ball caster ahead of the jaws }
+tags: [gripper, servo]
+hardware:
+  - { item: "9 g micro servo, with its two tab screws", count: 1 }
+  - { item: "Cross axle, 3 units long", count: 1 }
+  - { item: "M3 socket-head screws", count: 2 }
+  - { item: EV3 ball caster, count: 1 }
+  - { item: "Friction pins, 2 units long", count: 13 }
+  - { item: Glue }
+uses:
+  - bought/servo-9g
+  - bought/ev3-ball-caster
+source: src/cutebot.scad
+pieces:
+  # in place on the robot's nose, with the cube jaws
+  - { id: frame, label: 9 g frame, note: "The same print as the two-plate robot's", stl: assembly/frame.stl, colour: "#e8c547",
+      model: { scad: src/cutebot.scad, set: { ext: cube, show: frame } } }
+  - { id: tab, label: Cutebot Pro tab, note: "Lies on the nose over its bosses; pins into the frame's back wall", stl: assembly/tab.stl, colour: "#e2dccf",
+      model: { scad: src/cutebot.scad, set: { ext: cube, show: tab } } }
+  - { id: post, label: Caster post, stl: assembly/post.stl, colour: "#9b6bc4",
+      model: { scad: src/cutebot.scad, set: { ext: cube, show: post } } }
+  - { id: spline_arm, label: Driven gear arm, note: "Presses onto the servo's spline", stl: assembly/spline_arm.stl, colour: "#f29a00",
+      model: { scad: src/cutebot.scad, set: { ext: cube, show: spline_arm } } }
+  - { id: idler_arm, label: Idler gear arm, note: Turns on the axle, stl: assembly/idler_arm.stl, colour: "#4a7fd0",
+      model: { scad: src/cutebot.scad, set: { ext: cube, show: idler_arm } } }
+  - { id: cube_left, label: "Cube jaw, left", item: parts/gripper-jaws, stl: assembly/left_ext.stl, colour: "#3cb371",
+      model: { scad: src/cutebot.scad, set: { ext: cube, show: left_ext } } }
+  - { id: cube_right, label: "Cube jaw, right", item: parts/gripper-jaws, stl: assembly/right_ext.stl, colour: "#3cb371",
+      model: { scad: src/cutebot.scad, set: { ext: cube, show: right_ext } } }
+  - { id: servo, label: 9 g servo, bought: bought/servo-9g, stl: assembly/servo.stl, colour: "#a4abb3",
+      model: { scad: src/cutebot.scad, set: { ext: cube, show: servo } } }
+  - { id: caster, label: EV3 ball caster, bought: bought/ev3-ball-caster, stl: assembly/caster.stl, colour: "#7d858d",
+      model: { scad: src/cutebot.scad, set: { ext: cube, show: caster } } }
+  - { id: axle, label: Cross axle, note: 3 units long, hardware: true, stl: assembly/axle.stl, colour: "#4a4f55",
+      model: { scad: src/cutebot.scad, set: { ext: cube, show: axle } } }
+  - { id: pins, label: Friction pins, note: 2 units long, hardware: true, stl: assembly/pins.stl, colour: "#4a4f55",
+      model: { scad: src/cutebot.scad, set: { ext: cube, show: pins } } }
+prints:
+  - { title: 9 g frame, set: Frame, stl: [stl/9g_frame.stl], count: 1, note: Prints on its back wall }
+  - { title: Cutebot Pro tab, set: Mount, stl: [stl/cutebot_tab.stl], count: 1, note: "Prints flat, screw heads up" }
+  - { title: Cutebot post, set: Caster post, stl: [stl/post_cutebot.stl], count: 1, note: Prints on its back face }
+  - { title: Driven gear arm, set: Gear arms, stl: [stl/9g_spline_arm.stl], count: 1 }
+  - { title: Idler gear arm, set: Gear arms, stl: [stl/idler_arm.stl], count: 1 }
+  - { title: A pair of jaws, set: Jaws, item: parts/gripper-jaws }
+  - { title: Everything on one bed, set: Beds, stl: [stl/cutebot_set.stl], note: "Frame, tab, post, both gear arms, and the cube and can jaws; 199 × 157 mm" }
+  - { title: "Two beds: frame, tab and post", set: Beds, stl: [stl/cutebot_set_body.stl], note: 127 × 44 mm }
+  - { title: "Two beds: gear arms and jaws", set: Beds, stl: [stl/cutebot_set_arms.stl], note: 187 × 157 mm }

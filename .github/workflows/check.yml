@@ -1,0 +1,12 @@
+# Checks every system85.yaml on each push: fields, files and references.
+# It does not re-render the STLs yet: that needs a pinned OpenSCAD 2026 with
+# the manifold backend, so the output matches the committed files exactly.
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run tools/check.py .

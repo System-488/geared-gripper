@@ -1,0 +1,39 @@
+system85: 1
+kind: assembly
+title: Standard servo gripper
+summary: The geared gripper on a standard-size hobby servo, for heavier loads. It takes the same jaws as the 9 g gripper and pins onto any robot with pin holes. It has no caster post yet.
+status: draft
+kits: []
+group: grippers
+facts:
+  - { label: Motor, value: Standard-size hobby servo }
+  - { label: Mount, value: Pins on through the frame's pin holes }
+  - { label: Caster post, value: None yet }
+tags: [gripper, servo]
+hardware:
+  - { item: "Standard servo, with four M3 self-tapping screws", count: 1 }
+  - { item: "Cross axle, 2 units long", count: 1 }
+  - { item: "Friction pins, 2 units long", count: 4, note: "For the jaws; more to pin it to the robot" }
+uses:
+  - bought/standard-servo
+source: src/standard.scad
+pieces:
+  - { id: frame, label: Standard servo frame, stl: assembly/frame.stl, colour: "#e8c547",
+      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: frame } } }
+  - { id: spline_arm, label: Driven gear arm, note: "Presses onto the servo's spline", stl: assembly/spline_arm.stl, colour: "#f29a00",
+      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: spline_arm } } }
+  - { id: idler_arm, label: Idler gear arm, stl: assembly/idler_arm.stl, colour: "#4a7fd0",
+      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: idler_arm } } }
+  - { id: cube_left, label: "Cube jaw, left", item: parts/gripper-jaws, stl: assembly/left_ext.stl, colour: "#3cb371",
+      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: left_ext } } }
+  - { id: cube_right, label: "Cube jaw, right", item: parts/gripper-jaws, stl: assembly/right_ext.stl, colour: "#3cb371",
+      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: right_ext } } }
+  - { id: servo, label: Standard servo, bought: bought/standard-servo, stl: assembly/servo.stl, colour: "#333333",
+      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: servo } } }
+  - { id: axle, label: Cross axle, note: 2 units long, hardware: true, stl: assembly/axle.stl, colour: "#222222",
+      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: axle } } }
+prints:
+  - { title: Standard servo frame, set: Frame, stl: [stl/standard_frame.stl], count: 1, note: Prints with its pin-hole face on the bed }
+  - { title: Driven gear arm, set: Gear arms, stl: [stl/standard_spline_arm.stl], count: 1 }
+  - { title: Idler gear arm, set: Gear arms, stl: [stl/idler_arm.stl], count: 1 }
+  - { title: A pair of jaws, set: Jaws, item: parts/gripper-jaws }

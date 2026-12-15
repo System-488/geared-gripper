@@ -1,0 +1,26 @@
+system85: 1
+kind: part
+title: Gripper jaws
+summary: Five pairs of swappable jaws for the geared gripper, for a can, a foam cube or a ball. Every pair pins onto every frame's gear arms with two friction pins each.
+status: draft
+kits: []
+group: grippers
+facts:
+  - { label: Fits, value: "Every geared gripper: 9 g servo, standard servo and Nezha motor frames" }
+  - { label: Pairs, value: "Can, cube, low cube, short cube, ball" }
+  - { label: Attaches with, value: "Two friction pins, 2 units long, per jaw" }
+tags: [gripper, jaws]
+hardware:
+  - { item: "Friction pins, 2 units long", count: 4 }
+source: ../../lib/gripper/jaws.scad
+prints:
+  - { title: "Can jaw, left", set: Can, stl: [stl/can_left.stl], count: 1, note: "For a 66 mm drink can; prints flat" }
+  - { title: "Can jaw, right", set: Can, stl: [stl/can_right.stl], count: 1 }
+  - { title: "Cube jaw, left", set: Cube, stl: [stl/cube_left.stl], count: 1, note: "For a 26 mm foam cube; prints on its outer face" }
+  - { title: "Cube jaw, right", set: Cube, stl: [stl/cube_right.stl], count: 1 }
+  - { title: "Low cube jaw, left", set: Low cube, stl: [stl/cube_low_left.stl], count: 1, note: Reaches down to a cube on the floor }
+  - { title: "Low cube jaw, right", set: Low cube, stl: [stl/cube_low_right.stl], count: 1 }
+  - { title: "Short cube jaw, left", set: Short cube, stl: [stl/cube_short_left.stl], count: 1, note: "32 mm tall, for a gripper near the floor" }
+  - { title: "Short cube jaw, right", set: Short cube, stl: [stl/cube_short_right.stl], count: 1 }
+  - { title: "Ball jaw, left", set: Ball, stl: [stl/ball_left.stl], count: 1, note: "For a 40 mm ball; needs supports" }
+  - { title: "Ball jaw, right", set: Ball, stl: [stl/ball_right.stl], count: 1 }

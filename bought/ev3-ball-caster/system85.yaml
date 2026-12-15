@@ -1,0 +1,17 @@
+system85: 1
+kind: bought
+title: EV3 ball caster
+summary: A stand-in for the LEGO EV3 ball caster, a beam with two pins over a steel ball, for designing posts and mounts around it.
+status: draft
+maker: The LEGO Group
+measured: true
+licence: CC-BY-SA-3.0
+authors:
+  - name: SquareD
+    url: https://www.thingiverse.com/thing:622701
+facts:
+  - { label: Beam, value: "1 × 3, two pin holes 16 mm apart, 3.75 mm below the top" }
+  - { label: Height, value: "28 mm from the beam's top to the bottom of the ball (measured)" }
+source: src/caster.scad
+pieces:
+  - { id: caster, label: EV3 ball caster, stl: stl/caster.stl, model: { scad: src/caster.scad, set: { $fn: 48 } } }
