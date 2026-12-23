@@ -1,6 +1,4 @@
-# Checks every system85.yaml on each push: fields, files and references.
-# It does not re-render the STLs yet: that needs a pinned OpenSCAD 2026 with
-# the manifold backend, so the output matches the committed files exactly.
+# Checks that system488.org can import this repository, on each push.
 name: check
 on: [push, pull_request]
 jobs:
@@ -9,4 +7,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv run tools/check.py .
+      - run: uv run https://system488.org/tools/check.py .

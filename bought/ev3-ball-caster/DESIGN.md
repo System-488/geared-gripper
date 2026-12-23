@@ -11,4 +11,4 @@ Measured against a real caster:
 
 The licence is CC BY-SA, not CC0 like the rest of the package. Anything that includes this model's geometry is a derivative of it.
 
-The `LICENSE.txt` says "Creative Commons - Attribution - Share Alike" without a version. `licence: CC-BY-SA-3.0` in `system85.yaml` assumes the version Thingiverse used for that licence when the model was posted; check it on the Thingiverse page.
+The `LICENSE.txt` says "Creative Commons - Attribution - Share Alike" without a version. `licence: CC-BY-SA-3.0` in `system488.yaml` assumes the version Thingiverse used for that licence when the model was posted; check it on the Thingiverse page.

@@ -1,13 +1,13 @@
-# System 85 package format
+# System 488 package format
 
-How a repository publishes System 85 parts, assemblies, builds and bought-part models so that system85.org can list them and an AI agent can use them. Draft of 15 December 2026. Items marked **(decided)** are Eric's decisions; everything else is **proposed**. Background is in [site-architecture-2026-12.md](https://github.com/league-system85/system85.org/blob/main/docs/site-architecture-2026-12.md) in the site repository.
+How a repository publishes System 488 parts, assemblies, builds and bought-part models so that system85.org can list them and an AI agent can use them. Draft of 15 December 2026. Items marked **(decided)** are Eric's decisions; everything else is **proposed**. Background is in [site-architecture-2026-12.md](https://github.com/System-488/system488.org/blob/main/docs/site-architecture-2026-12.md) in the site repository.
 
 ## Summary
 
 - A **package** is a repository. It can hold many items **(decided)**.
-- An **item** is a directory with a `system85.yaml` file in it **(decided)**. The item's kind is part, assembly, build or bought part.
+- An **item** is a directory with a `system488.yaml` file in it **(decided)**. The item's kind is part, assembly, build or bought part.
 - An item's **name is the URL of its directory** **(decided)**. GitHub is one host among others: a GitHub shorthand is allowed but is not the definition.
-- Each item directory holds its metadata (`system85.yaml`), its page text (`README.md`), its design intent and prompts (`DESIGN.md`), its source models, its STL files and its photos.
+- Each item directory holds its metadata (`system488.yaml`), its page text (`README.md`), its design intent and prompts (`DESIGN.md`), its source models, its STL files and its photos.
 - The metadata matches the site's content schema, so the site imports it with a check, not a translation.
 - The site never runs code from a package. It reads YAML, Markdown, STL files and images.
 - A template repository gives contributors the layout, the shared geometry library, a copy of the standard, agent instructions and skills.
@@ -16,15 +16,15 @@ How a repository publishes System 85 parts, assemblies, builds and bought-part m
 
 | Term | Meaning |
 |---|---|
-| Package | A repository (or any directory tree served over HTTPS) with a `system85.yaml` at its root. |
-| Item | A directory inside a package with its own `system85.yaml`. |
+| Package | A repository (or any directory tree served over HTTPS) with a `system488.yaml` at its root. |
+| Item | A directory inside a package with its own `system488.yaml`. |
 | Part | Something you always print whole, even if it prints in pieces that are glued or pinned. One page. |
 | Assembly | Pieces you could also use on their own, combined. Its pieces need not be items themselves. |
 | Build | A whole robot: parts, bought components, code and the prompts used to design it. |
 | Bought part | A measured model of a component you buy (a motor, a board, a servo), for designing against. |
 | Kit | The hardware a student starts from (Nezha, Cutebot Pro, XRP). Kits are defined by the site, not by packages. |
 
-The part and assembly rule is the one the site already uses (see `kind` in the site's [`src/content.config.ts`](https://github.com/league-system85/system85.org/blob/main/src/content.config.ts)).
+The part and assembly rule is the one the site already uses (see `kind` in the site's [`src/content.config.ts`](https://github.com/System-488/system488.org/blob/main/src/content.config.ts)).
 
 ## 2. Names and references
 
@@ -33,19 +33,19 @@ The part and assembly rule is the one the site already uses (see `kind` in the s
 ```
 https://github.com/League-Robotics/cad-cam-models/tree/main/parts/nezha-brick-cage
 https://codeberg.org/someone/robots/src/branch/main/builds/sumo-1
-https://example.org/system85/parts/wheel-hub/
+https://example.org/system488/parts/wheel-hub/
 ```
 
 The last part of the path is the item's slug. Two items can share a slug if their URLs differ; the site keeps the URL as the identity and makes its own page slug unique.
 
-**Fetching.** For any host, the indexer reads `<directory URL>/system85.yaml` and the other files the same way. For hosts whose directory URLs do not serve raw files (GitHub, GitLab, Codeberg), the indexer knows each host's raw-file rule. A host it does not know must serve the files at plain HTTPS paths under the directory URL.
+**Fetching.** For any host, the indexer reads `<directory URL>/system488.yaml` and the other files the same way. For hosts whose directory URLs do not serve raw files (GitHub, GitLab, Codeberg), the indexer knows each host's raw-file rule. A host it does not know must serve the files at plain HTTPS paths under the directory URL.
 
-**References inside `system85.yaml`** can take three forms:
+**References inside `system488.yaml`** can take three forms:
 
 | Form | Example | Means |
 |---|---|---|
 | Path in the same package | `parts/tt-motor-case` | Relative to the package root. |
-| Full URL | `https://example.org/system85/parts/wheel-hub/` | Any item anywhere. |
+| Full URL | `https://example.org/system488/parts/wheel-hub/` | Any item anywhere. |
 | GitHub shorthand | `github:League-Robotics/cad-cam-models/parts/gripper` | Expands to the GitHub URL on the default branch. |
 
 A reference can pin a version with `@` and a tag or commit: `github:League-Robotics/cad-cam-models/parts/gripper@v1.2`. Without a pin it follows the default branch. Builds should pin the parts they use from other packages, so a build does not change under its builders.
@@ -54,12 +54,12 @@ A reference can pin a version with `@` and a tag or commit: `github:League-Robot
 
 ```
 my-robots/
-  system85.yaml            # package manifest (section 4)
+  system488.yaml            # package manifest (section 4)
   README.md                # for people browsing the repository
   AGENTS.md                # for agents: what this is, read reference/, use the skills
   .claude/skills/          # skills from the template (section 7)
   reference/               # copy of the standard this package was designed against
-  lib/system85.scad        # shared geometry: grid, pin holes, tapered holes
+  lib/system488.scad        # shared geometry: grid, pin holes, tapered holes
   parts/
     nezha-brick-cage/      # an item (section 5)
     tt-motor-case/
@@ -70,16 +70,16 @@ my-robots/
   .github/workflows/check.yml
 ```
 
-The `parts/`, `builds/` and `bought/` folders are a convention, not a rule. The indexer finds items by looking for `system85.yaml` files under the package root. An item directory cannot contain another item.
+The `parts/`, `builds/` and `bought/` folders are a convention, not a rule. The indexer finds items by looking for `system488.yaml` files under the package root. An item directory cannot contain another item.
 
-A package that is a single item can put the item's files at the root. The root `system85.yaml` then carries both the package fields and the item fields.
+A package that is a single item can put the item's files at the root. The root `system488.yaml` then carries both the package fields and the item fields.
 
 ## 4. The package manifest
 
-`system85.yaml` at the package root:
+`system488.yaml` at the package root:
 
 ```yaml
-system85: 1                 # version of the standard the package follows
+system488: 1                 # version of the standard the package follows
 package:
   title: League robot parts
   summary: Parts, grippers and cages for micro:bit robots.
@@ -91,16 +91,16 @@ package:
   ignore: [archive/, scratch/]       # optional: folders the indexer skips
 ```
 
-The `system85: 1` line is required, and is how the indexer knows the file is meant for it.
+The `system488: 1` line is required, and is how the indexer knows the file is meant for it.
 
 ## 5. An item
 
 ```
 parts/nezha-brick-cage/
-  system85.yaml     # metadata (section 6)
+  system488.yaml     # metadata (section 6)
   README.md         # page text, shown on system85.org and on GitHub
   DESIGN.md         # intent, constraints, prompts
-  src/              # source models: .scad, .FCStd, .f3d, .step, or a link in system85.yaml
+  src/              # source models: .scad, .FCStd, .f3d, .step, or a link in system488.yaml
   stl/              # printable files, committed
   photos/           # printed and assembled, as evidence that it fits
 ```
@@ -122,7 +122,7 @@ A build also has `code/` (the robot's program) and `assembly/` (every piece as a
 ### Fields for every kind
 
 ```yaml
-system85: 1
+system488: 1
 kind: part                  # part | assembly | build | bought
 title: Nezha brick cage
 summary: A cage around the Nezha breakout board, so it can be mounted any way up.
@@ -205,10 +205,10 @@ The site keeps some fields itself: page order, which items are featured, links b
 
 A contributor starts from a template repository. It holds:
 
-- **`AGENTS.md`**: what System 85 is, where the rules are, the layout above, and which skill to use for which job. Linked from `CLAUDE.md` and other agents' instruction files.
-- **`reference/`**: the standard (grid spacing, pin hole and axle hole sizes, tolerances, wall thickness), the techniques, and the field reference for `system85.yaml`, all as Markdown.
-- **`lib/system85.scad`**: the shared geometry the standard describes.
-- **A schema** (`reference/system85.schema.json`) for checking `system85.yaml`.
+- **`AGENTS.md`**: what System 488 is, where the rules are, the layout above, and which skill to use for which job. Linked from `CLAUDE.md` and other agents' instruction files.
+- **`reference/`**: the standard (grid spacing, pin hole and axle hole sizes, tolerances, wall thickness), the techniques, and the field reference for `system488.yaml`, all as Markdown.
+- **`lib/system488.scad`**: the shared geometry the standard describes.
+- **A schema** (`reference/system488.schema.json`) for checking `system488.yaml`.
 - **Skills:**
 
 | Skill | Does |
@@ -216,10 +216,10 @@ A contributor starts from a template repository. It holds:
 | new-part | Asks what the part is for and what it attaches to, makes the item directory, writes `DESIGN.md` first, then the model. |
 | new-build | Makes a build directory, finds existing parts and bought parts to use, writes the buy and print lists. |
 | measure-bought-part | Walks a person through measuring a component and models the stand-in. |
-| describe | Fills in `system85.yaml` and `README.md` from the model and `DESIGN.md`. |
+| describe | Fills in `system488.yaml` and `README.md` from the model and `DESIGN.md`. |
 | render | Exports STL files from the source models and checks they are current. |
-| check | Validates every `system85.yaml` against the schema, checks references resolve, checks files exist, and checks pin holes sit on the grid. |
-| publish | Adds the `system85` topic, tags a release, and tells the person how listing works. |
+| check | Validates every `system488.yaml` against the schema, checks references resolve, checks files exist, and checks pin holes sit on the grid. |
+| publish | Adds the `system488` topic, tags a release, and tells the person how listing works. |
 
 - **`.github/workflows/check.yml`**: runs `render` and `check` on each push and fails if the committed STLs differ from what the sources produce.
 
@@ -227,14 +227,14 @@ A contributor starts from a template repository. It holds:
 
 ## 8. How the site uses a package
 
-1. **Discovery.** The site finds packages by the `system85` topic on GitHub, and by a list of submitted URLs for other hosts.
-2. **Reading.** The indexer fetches the root `system85.yaml`, then finds every item's `system85.yaml`. It reads YAML, Markdown, images and STL files. **It never runs code from a package**, including OpenSCAD files.
+1. **Discovery.** The site finds packages by the `system488` topic on GitHub, and by a list of submitted URLs for other hosts.
+2. **Reading.** The indexer fetches the root `system488.yaml`, then finds every item's `system488.yaml`. It reads YAML, Markdown, images and STL files. **It never runs code from a package**, including OpenSCAD files.
 3. **Checking.** Each item is validated against the same schema the template ships. Failures are reported to the reviewer, not published.
 4. **Review.** A person approves each new item, and each change to an approved item, before it appears. The site records the commit it approved and serves that version until the next approval.
 5. **Building pages.** The site maps the item's metadata to its content collections, uses `README.md` as the page body, and makes drawings and the 3D view from the STL files in `pieces`.
 6. **Linking.** Downloads link to the package's own files. The site holds only what it generates (drawings, meshes, previews).
 
-The current catalog in `League-Robotics/cad-cam-models` is the first package to convert. The site's [`scripts/draw-parts.py`](https://github.com/league-system85/system85.org/blob/main/scripts/draw-parts.py) already reads a `model` block from that repository's website front matter; it will read `pieces` from `system85.yaml` instead.
+The current catalog in `League-Robotics/cad-cam-models` is the first package to convert. The site's [`scripts/draw-parts.py`](https://github.com/System-488/system488.org/blob/main/scripts/draw-parts.py) already reads a `model` block from that repository's website front matter; it will read `pieces` from `system488.yaml` instead.
 
 ## 9. Open questions
 
@@ -243,5 +243,5 @@ The current catalog in `League-Robotics/cad-cam-models` is the first package to 
 - Template updates: a GitHub template copied once, or a skill or command that also updates `reference/`, `lib/` and the skills when the standard changes?
 - Should the `README.md` body be published as written, after review, or is the page text always written by the site?
 - Hosts beyond GitHub: how are non-GitHub packages submitted, and which hosts does the indexer support at first?
-- Is `system85: 1` the right version scheme for the standard?
+- Is `system488: 1` the right version scheme for the standard?
 - STEP files alongside STL for parts, or only for bought parts?

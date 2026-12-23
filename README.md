@@ -14,6 +14,8 @@ The gripper is a family of pieces that combine: a frame for your motor, a mount 
 | [Standard servo gripper](parts/standard-servo-gripper/) | Standard servo | Pin it on | Draft |
 | [Gripper jaws](parts/gripper-jaws/) | Any | Any | Draft |
 
+The [servo tilt-pan head](parts/tilt-pan-9g/) for a small camera is here too, because it is made from the 9 g gripper's frame and gear arms.
+
 Every pair of jaws fits every frame's gear arms.
 
 ## Using this package

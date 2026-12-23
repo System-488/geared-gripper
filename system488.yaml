@@ -1,4 +1,4 @@
-system85: 1
+system488: 1
 package:
   title: Geared gripper
   summary: A two-jaw geared gripper for micro:bit robots, as parts that combine. A frame for the motor, a mount for the robot, a caster post for the height, and swappable jaws.

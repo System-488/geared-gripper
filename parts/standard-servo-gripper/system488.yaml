@@ -1,4 +1,4 @@
-system85: 1
+system488: 1
 kind: assembly
 title: Standard servo gripper
 summary: The geared gripper on a standard-size hobby servo, for heavier loads. It takes the same jaws as the 9 g gripper and pins onto any robot with pin holes. It has no caster post yet.
@@ -13,7 +13,7 @@ tags: [gripper, servo]
 hardware:
   - { item: "Standard servo, with four M3 self-tapping screws", count: 1 }
   - { item: "Cross axle, 2 units long", count: 1 }
-  - { item: "Friction pins, 2 units long", count: 4, note: "For the jaws; more to pin it to the robot" }
+  - { item: "Friction pins, 2 units long, for the jaws; more to pin it to the robot", count: 4 }
 uses:
   - bought/standard-servo
 source: src/standard.scad

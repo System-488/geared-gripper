@@ -1,4 +1,4 @@
-system85: 1
+system488: 1
 kind: assembly
 title: Two-plate robot gripper
 summary: The geared gripper on a 9 g servo, for a robot of two 11 × 19 plates with the Nezha motors between them. A block between the plates holds it, at one of three heights.

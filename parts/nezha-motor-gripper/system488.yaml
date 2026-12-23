@@ -1,4 +1,4 @@
-system85: 1
+system488: 1
 kind: assembly
 title: Nezha motor gripper
 summary: The geared gripper driven by a Nezha motor instead of a servo. It takes the same jaws and the Cutebot Pro's caster post. It has no robot mount yet.
@@ -15,14 +15,14 @@ hardware:
   - { item: EV3 ball caster, count: 1 }
   - { item: "Friction pins, 2 units long", count: 8 }
 uses:
-  - github:League-Robotics/system85-nezha/bought/nezha-motor
+  - github:System-488/nezha/bought/nezha-motor
   - bought/ev3-ball-caster
 source: src/nezha.scad
 pieces:
   # in place, with the arm layer where the Cutebot Pro gripper's is, and the cube jaws
   - { id: frame, label: Nezha motor frame, stl: assembly/frame.stl, colour: "#e8c547",
       model: { scad: src/nezha.scad, set: { ext: cube, show: frame } } }
-  - { id: motor, label: Nezha motor, bought: github:League-Robotics/system85-nezha/bought/nezha-motor, stl: assembly/motor.stl, colour: "#a4abb3",
+  - { id: motor, label: Nezha motor, bought: github:System-488/nezha/bought/nezha-motor, stl: assembly/motor.stl, colour: "#a4abb3",
       model: { scad: src/nezha.scad, set: { ext: cube, show: motor } } }
   - { id: drive_arm, label: Driven gear arm, note: Cross hub on the motor's axle, stl: assembly/motor_nub.stl, colour: "#f29a00",
       model: { scad: src/nezha.scad, set: { ext: cube, show: motor_nub } } }

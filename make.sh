@@ -1,12 +1,12 @@
 #!/bin/bash
 # Export every STL in this package from its OpenSCAD source.
 #
-#   bash make.sh [item ...]     items: two-plate cutebot nezha standard jaws bought (default: all)
+#   bash make.sh [item ...]     items: two-plate cutebot nezha standard tilt-pan jaws bought (default: all)
 #
 # For each item it writes:
 #   parts/<item>/stl/       the prints, already turned the way they go on the printer
 #   parts/<item>/assembly/  each piece in place on the robot, for the 3D view and drawings
-# The settings here are the same as each item's `model` blocks in system85.yaml.
+# The settings here are the same as each item's `model` blocks in system488.yaml.
 set -e
 cd "$(dirname "$0")"
 S="openscad --backend=manifold --export-format=binstl"
@@ -23,7 +23,7 @@ out() {
 idler()  { out "$1/stl/idler_arm.stl" $LIB/jaws.scad -D 'part="nub_print"' -D side=1 -D '$fn=72'; }
 spline9g() { out "$1/stl/9g_spline_arm.stl" $LIB/servo_frame.scad -D 'part="spline_arm"' -D 'servo="9g"'; }
 
-for item in ${*:-two-plate cutebot nezha standard jaws bought}; do case $item in
+for item in ${*:-two-plate cutebot nezha standard tilt-pan jaws bought}; do case $item in
 two-plate)
   d=parts/two-plate-gripper; src=$d/src/two_plate.scad
   out $d/stl/9g_frame.stl $src -D 'part="print_frame"' -D '$fn=64'
@@ -59,6 +59,16 @@ standard)
   idler $d
   for c in frame servo spline_arm idler_arm left_ext right_ext axle; do
     out $d/assembly/$c.stl $src -D 'part="assembly"' -D 'ext="cube"' -D "show=\"$c\""
+  done ;;
+tilt-pan)
+  d=parts/tilt-pan-9g; src=$d/src/tilt9g.scad
+  out $d/stl/frame.stl $src -D 'part="frame"'
+  out $d/stl/table.stl $src -D 'part="table"' -D '$fn=64'
+  for p in frame:pan_frame spline_plate:spline_plate; do out $d/stl/${p#*:}.stl $d/src/pan9g.scad -D "part=\"${p%:*}\"" -D '$fn=64'; done
+  out $d/stl/spline_arm.stl $LIB/servo_frame.scad -D 'part="spline_arm"' -D 'servo="9g"'
+  out $d/stl/right_arm.stl $LIB/jaws.scad -D 'part="nub_print"' -D side=1 -D '$fn=72'
+  for c in frame:frame spline:spline_arm bottom:bottom_arm table:table pan_plate:spline_plate pan_frame:pan_frame servo:servo pan_servo:pan_servo; do
+    out $d/assembly/${c#*:}.stl $src -D 'part="world"' -D theta=-90 -D "show=\"${c%:*}\""
   done ;;
 jaws)
   d=parts/gripper-jaws
