@@ -26,7 +26,7 @@ Coordinates (`src/cutebot.scad`): x across (the jaws on x = 0), y back from the 
 
 ## How the files are made
 
-`src/cutebot.scad` makes the tab and the post, and shows the whole gripper on the nose. The frame comes from `../two-plate-gripper/src/two_plate.scad` (`part = "print_frame"`): one print for both robots. `bash make.sh cutebot` exports the prints and the pieces in place. `uv run parts/cutebot-pro-gripper/src/plate.py` lays the prints out on beds (`stl/cutebot_set*.stl`, pictures in `views/`).
+`src/cutebot.scad` makes the tab and the post, and shows the whole gripper on the nose. The frame comes from `../two-plate-gripper/src/two_plate.scad` (`part = "print_frame"`): one print for both robots. `s488 render cutebot-pro-gripper` exports the prints and the pieces in place. `uv run parts/cutebot-pro-gripper/src/plate.py` lays the prints out on beds (`stl/cutebot_set*.stl`, pictures in `views/`).
 
 Checks in `src/cutebot.scad` (`part =`): `clash`, `arm_clash`, `caster_fit`. Each should render empty.
 

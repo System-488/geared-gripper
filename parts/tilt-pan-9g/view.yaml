@@ -1,0 +1,11 @@
+# How to see this in 3D. The format is packages/view-format.md in the system488-spec repository.
+system488: 1
+pieces:
+- {id: frame, group: Tilt, label: Frame, note: The 9 g gripper's frame with three more layers under the servo, stl: assembly/frame.stl, colour: '#e8c547', model: {scad: src/tilt9g.scad, set: {part: world, theta: -90, show: frame}}}
+- {id: spline_arm, group: Tilt, explode: [0, 30, 0], label: Driven arm, note: Presses onto the tilt servo's spline, stl: assembly/spline_arm.stl, colour: '#f29a00', model: {scad: src/tilt9g.scad, set: {part: world, theta: -90, show: spline}}}
+- {id: bottom_arm, group: Tilt, explode: [0, -30, 0], label: Bottom arm, note: The gripper's idler arm turned over; turns on the cross axle, stl: assembly/bottom_arm.stl, colour: '#4a7fd0', model: {scad: src/tilt9g.scad, set: {part: world, theta: -90, show: bottom}}}
+- {id: table, group: Tilt, explode: [30, 0, 0], label: Table, note: '3 × 7 pin holes, pinned across both arms', stl: assembly/table.stl, colour: '#3cb371', model: {scad: src/tilt9g.scad, set: {part: world, theta: -90, show: table}}}
+- {id: spline_plate, group: Pan, explode: [30, 0, 20], label: Spline plate, note: Pins to the middle of the table; the pan servo's spline presses in, stl: assembly/spline_plate.stl, colour: '#f29a00', model: {scad: src/tilt9g.scad, set: {part: world, theta: -90, show: pan_plate}}}
+- {id: pan_frame, group: Pan, explode: [30, 0, 40], label: Pan frame, note: Holds the pan servo upside down; the camera pins to its top or side, stl: assembly/pan_frame.stl, colour: '#e2dccf', model: {scad: src/tilt9g.scad, set: {part: world, theta: -90, show: pan_frame}}}
+- {id: servo, group: Buy, explode: [-45, 0, 0], label: Tilt servo, hardware: true, stl: assembly/servo.stl, colour: '#3b3e41', model: {scad: src/tilt9g.scad, set: {part: world, theta: -90, show: servo}}}
+- {id: pan_servo, group: Buy, explode: [30, 0, 65], label: Pan servo, hardware: true, stl: assembly/pan_servo.stl, colour: '#3b3e41', model: {scad: src/tilt9g.scad, set: {part: world, theta: -90, show: pan_servo}}}

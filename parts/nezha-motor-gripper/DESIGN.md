@@ -23,7 +23,7 @@ Coordinates (`src/nezha.scad`): placed with the arm layer on the Cutebot Pro gri
 
 ## How the files are made
 
-`src/nezha.scad` makes the frame (from the original mesh, with the changes above) and shows the set in place. The arms are `lib/gripper/jaws.scad` (`nub_print`, side −1 for the driven arm, +1 for the idler). The post is the Cutebot Pro gripper's. `bash make.sh nezha` exports them.
+`src/nezha.scad` makes the frame (from the original mesh, with the changes above) and shows the set in place. The arms are `lib/gripper/jaws.scad` (`nub_print`, side −1 for the driven arm, +1 for the idler). The post is the Cutebot Pro gripper's. `s488 render nezha-motor-gripper` exports them.
 
 Checks in `src/nezha.scad` (`part =`): `clash` (the cube and ball jaws clear from closed to 60°), `arm_clash`, `hole_wall`, `pin_fit`, `caster_fit`.
 

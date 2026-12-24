@@ -17,23 +17,11 @@ hardware:
 uses:
   - bought/standard-servo
 source: src/standard.scad
-pieces:
-  - { id: frame, label: Standard servo frame, stl: assembly/frame.stl, colour: "#e8c547",
-      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: frame } } }
-  - { id: spline_arm, label: Driven gear arm, note: "Presses onto the servo's spline", stl: assembly/spline_arm.stl, colour: "#f29a00",
-      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: spline_arm } } }
-  - { id: idler_arm, label: Idler gear arm, stl: assembly/idler_arm.stl, colour: "#4a7fd0",
-      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: idler_arm } } }
-  - { id: cube_left, label: "Cube jaw, left", item: parts/gripper-jaws, stl: assembly/left_ext.stl, colour: "#3cb371",
-      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: left_ext } } }
-  - { id: cube_right, label: "Cube jaw, right", item: parts/gripper-jaws, stl: assembly/right_ext.stl, colour: "#3cb371",
-      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: right_ext } } }
-  - { id: servo, label: Standard servo, bought: bought/standard-servo, stl: assembly/servo.stl, colour: "#333333",
-      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: servo } } }
-  - { id: axle, label: Cross axle, note: 2 units long, hardware: true, stl: assembly/axle.stl, colour: "#222222",
-      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: axle } } }
 prints:
-  - { title: Standard servo frame, set: Frame, stl: [stl/standard_frame.stl], count: 1, note: Prints with its pin-hole face on the bed }
-  - { title: Driven gear arm, set: Gear arms, stl: [stl/standard_spline_arm.stl], count: 1 }
-  - { title: Idler gear arm, set: Gear arms, stl: [stl/idler_arm.stl], count: 1 }
+  - { title: Standard servo frame, set: Frame, stl: [stl/standard_frame.stl], count: 1, note: Prints with its pin-hole face on the bed,
+      model: { scad: src/standard.scad, set: { part: frame } } }
+  - { title: Driven gear arm, set: Gear arms, stl: [stl/standard_spline_arm.stl], count: 1,
+      model: { scad: src/standard.scad, set: { part: spline_arm } } }
+  - { title: Idler gear arm, set: Gear arms, stl: [stl/idler_arm.stl], count: 1,
+      model: { scad: ../../lib/gripper/jaws.scad, set: { part: nub_print, side: 1, $fn: 72 } } }
   - { title: A pair of jaws, set: Jaws, item: parts/gripper-jaws }

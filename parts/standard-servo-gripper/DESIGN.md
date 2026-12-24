@@ -13,7 +13,7 @@ The geared gripper for a standard-size hobby servo, where a 9 g servo is too wea
 
 ## How the files are made
 
-Everything is `lib/gripper/servo_frame.scad` with `servo = "standard"`. `src/standard.scad` only names the set. `bash make.sh standard` exports the prints and the pieces in place. Check: `part = "clash"` (what the arms hit at `theta`; should be empty).
+Everything is `lib/gripper/servo_frame.scad` with `servo = "standard"`. `src/standard.scad` only names the set. `s488 render standard-servo-gripper` exports the prints and the pieces in place. Check: `part = "clash"` (what the arms hit at `theta`; should be empty).
 
 ## History and prompts
 

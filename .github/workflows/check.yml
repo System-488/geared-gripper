@@ -1,10 +1,11 @@
-# Checks that system488.org can import this repository, on each push.
+# Checks that system488.org can import this repository, and makes its web pages with 3D
+# views. A push to main publishes them: https://system-488.github.io/geared-gripper/
 name: check
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
-      - run: uv run https://system488.org/tools/check.py .
+  package:
+    uses: System-488/s488util/.github/workflows/package.yml@v0
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

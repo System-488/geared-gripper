@@ -30,7 +30,7 @@ Coordinates (`src/two_plate.scad`): x across the robot, y back from the plates' 
 
 ## How the files are made
 
-`src/two_plate.scad` makes the frame, block and posts. The gear arms are `lib/gripper/servo_frame.scad` (driven arm, `servo = "9g"`) and `lib/gripper/jaws.scad` (idler arm). `bash make.sh two-plate` exports the prints into `stl/` and each piece in place into `assembly/` (level stance, can jaws).
+`src/two_plate.scad` makes the frame, block and posts. The gear arms are `lib/gripper/servo_frame.scad` (driven arm, `servo = "9g"`) and `lib/gripper/jaws.scad` (idler arm). `s488 render two-plate-gripper` exports the prints into `stl/` and each piece in place into `assembly/` (level stance, can jaws).
 
 `src/two_plate.scad` also has checks. Set `part` to one of these: `clash` (what the arms hit, at `theta`), `arm_clash`, `fit` (the sensor against everything), `caster_fit` and `block_fit`. Each should render empty.
 

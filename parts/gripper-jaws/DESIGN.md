@@ -20,7 +20,7 @@ Each right jaw is its left jaw mirrored (x → −x) and flipped (z → layer th
 
 ## How the files are made
 
-`lib/gripper/jaws.scad`, shared with every frame: `part = "print"`, `arm` = `can`, `cube`, `cube_low`, `cube_short` or `ball`, `side` = −1 (left) or 1 (right). `bash make.sh jaws` exports all ten. The same file makes the gear arms (`part = "nub_print"`).
+`lib/gripper/jaws.scad`, shared with every frame: `part = "print"`, `arm` = `can`, `cube`, `cube_low`, `cube_short` or `ball`, `side` = −1 (left) or 1 (right). `s488 render gripper-jaws` exports all ten. The same file makes the gear arms (`part = "nub_print"`).
 
 This item has no `src/` of its own: its source is in the package's `lib/`, because every frame's assembly draws the jaws in place too.
 

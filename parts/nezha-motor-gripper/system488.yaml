@@ -18,29 +18,13 @@ uses:
   - github:System-488/nezha/bought/nezha-motor
   - bought/ev3-ball-caster
 source: src/nezha.scad
-pieces:
-  # in place, with the arm layer where the Cutebot Pro gripper's is, and the cube jaws
-  - { id: frame, label: Nezha motor frame, stl: assembly/frame.stl, colour: "#e8c547",
-      model: { scad: src/nezha.scad, set: { ext: cube, show: frame } } }
-  - { id: motor, label: Nezha motor, bought: github:System-488/nezha/bought/nezha-motor, stl: assembly/motor.stl, colour: "#a4abb3",
-      model: { scad: src/nezha.scad, set: { ext: cube, show: motor } } }
-  - { id: drive_arm, label: Driven gear arm, note: Cross hub on the motor's axle, stl: assembly/motor_nub.stl, colour: "#f29a00",
-      model: { scad: src/nezha.scad, set: { ext: cube, show: motor_nub } } }
-  - { id: idler_arm, label: Idler gear arm, stl: assembly/idler_nub.stl, colour: "#4a7fd0",
-      model: { scad: src/nezha.scad, set: { ext: cube, show: idler_nub } } }
-  - { id: cube_left, label: "Cube jaw, left", item: parts/gripper-jaws, stl: assembly/left_ext.stl, colour: "#3cb371",
-      model: { scad: src/nezha.scad, set: { ext: cube, show: left_ext } } }
-  - { id: cube_right, label: "Cube jaw, right", item: parts/gripper-jaws, stl: assembly/right_ext.stl, colour: "#3cb371",
-      model: { scad: src/nezha.scad, set: { ext: cube, show: right_ext } } }
-  - { id: post, label: Caster post, note: "The Cutebot Pro gripper's post", stl: assembly/post.stl, colour: "#9b6bc4",
-      model: { scad: src/nezha.scad, set: { ext: cube, show: post } } }
-  - { id: caster, label: EV3 ball caster, bought: bought/ev3-ball-caster, stl: assembly/caster.stl, colour: "#7d858d",
-      model: { scad: src/nezha.scad, set: { ext: cube, show: caster } } }
-  - { id: pins, label: Friction pins, note: 2 units long, hardware: true, stl: assembly/pins.stl, colour: "#444444",
-      model: { scad: src/nezha.scad, set: { ext: cube, show: pins } } }
 prints:
-  - { title: Nezha motor frame, set: Frame, stl: [stl/nezha_frame.stl], count: 1, note: Prints base plate down }
-  - { title: Cutebot post, set: Caster post, stl: [stl/post_cutebot.stl], count: 1, note: Prints on its back face }
-  - { title: Driven gear arm, set: Gear arms, stl: [stl/nezha_drive_arm.stl], count: 1, note: "Cross hub, for the motor's axle" }
-  - { title: Idler gear arm, set: Gear arms, stl: [stl/idler_arm.stl], count: 1 }
+  - { title: Nezha motor frame, set: Frame, stl: [stl/nezha_frame.stl], count: 1, note: Prints base plate down,
+      model: { scad: src/nezha.scad, set: { part: frame } } }
+  - { title: Cutebot post, set: Caster post, stl: [stl/post_cutebot.stl], count: 1, note: Prints on its back face,
+      model: { scad: ../cutebot-pro-gripper/src/cutebot.scad, set: { part: print_post, $fn: 64 } } }
+  - { title: Driven gear arm, set: Gear arms, stl: [stl/nezha_drive_arm.stl], count: 1, note: "Cross hub, for the motor's axle",
+      model: { scad: ../../lib/gripper/jaws.scad, set: { part: nub_print, side: -1, $fn: 72 } } }
+  - { title: Idler gear arm, set: Gear arms, stl: [stl/idler_arm.stl], count: 1,
+      model: { scad: ../../lib/gripper/jaws.scad, set: { part: nub_print, side: 1, $fn: 72 } } }
   - { title: A pair of jaws, set: Jaws, item: parts/gripper-jaws, note: "Not the low cube jaws: they hit the motor past about 29 degrees open" }

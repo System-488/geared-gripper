@@ -1,0 +1,25 @@
+# How to see this in 3D. The format is packages/view-format.md in the system488-spec repository.
+system488: 1
+axes:
+  y: "Forward, away from the robot, is −Y"
+  z: Up
+pieces:
+  # in place, with the arm layer where the Cutebot Pro gripper's is, and the cube jaws
+  - { id: frame, group: Frame, label: Nezha motor frame, stl: assembly/frame.stl, colour: "#e8c547",
+      model: { scad: src/nezha.scad, set: { ext: cube, show: frame } } }
+  - { id: motor, group: Buy, explode: [0, 0, 45], label: Nezha motor, bought: github:System-488/nezha/bought/nezha-motor, stl: assembly/motor.stl, colour: "#a4abb3",
+      model: { scad: src/nezha.scad, set: { ext: cube, show: motor } } }
+  - { id: drive_arm, group: Gear arms, explode: [-10, -30, 0], label: Driven gear arm, note: Cross hub on the motor's axle, stl: assembly/motor_nub.stl, colour: "#f29a00",
+      model: { scad: src/nezha.scad, set: { ext: cube, show: motor_nub } } }
+  - { id: idler_arm, group: Gear arms, explode: [10, -30, 0], label: Idler gear arm, stl: assembly/idler_nub.stl, colour: "#4a7fd0",
+      model: { scad: src/nezha.scad, set: { ext: cube, show: idler_nub } } }
+  - { id: cube_left, group: Jaws, explode: [-20, -65, 0], label: "Cube jaw, left", item: parts/gripper-jaws, stl: assembly/left_ext.stl, colour: "#3cb371",
+      model: { scad: src/nezha.scad, set: { ext: cube, show: left_ext } } }
+  - { id: cube_right, group: Jaws, explode: [20, -65, 0], label: "Cube jaw, right", item: parts/gripper-jaws, stl: assembly/right_ext.stl, colour: "#3cb371",
+      model: { scad: src/nezha.scad, set: { ext: cube, show: right_ext } } }
+  - { id: post, group: Frame, explode: [0, 0, -45], label: Caster post, note: "The Cutebot Pro gripper's post", stl: assembly/post.stl, colour: "#9b6bc4",
+      model: { scad: src/nezha.scad, set: { ext: cube, show: post } } }
+  - { id: caster, group: Buy, explode: [0, 0, -70], label: EV3 ball caster, bought: bought/ev3-ball-caster, stl: assembly/caster.stl, colour: "#7d858d",
+      model: { scad: src/nezha.scad, set: { ext: cube, show: caster } } }
+  - { id: pins, group: Buy, label: Friction pins, note: 2 units long, hardware: true, stl: assembly/pins.stl, colour: "#444444",
+      model: { scad: src/nezha.scad, set: { ext: cube, show: pins } } }

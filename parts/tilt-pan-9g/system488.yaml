@@ -14,15 +14,6 @@ hardware:
 - {item: '1 cross axle, 3 units long'}
 - {item: '8 friction pins, 2 units long'}
 source: src/tilt9g.scad
-pieces:
-- {id: frame, label: Frame, note: The 9 g gripper's frame with three more layers under the servo, stl: assembly/frame.stl, colour: '#e8c547', model: {scad: src/tilt9g.scad, set: {part: world, theta: -90, show: frame}}}
-- {id: spline_arm, label: Driven arm, note: Presses onto the tilt servo's spline, stl: assembly/spline_arm.stl, colour: '#f29a00', model: {scad: src/tilt9g.scad, set: {part: world, theta: -90, show: spline}}}
-- {id: bottom_arm, label: Bottom arm, note: The gripper's idler arm turned over; turns on the cross axle, stl: assembly/bottom_arm.stl, colour: '#4a7fd0', model: {scad: src/tilt9g.scad, set: {part: world, theta: -90, show: bottom}}}
-- {id: table, label: Table, note: '3 × 7 pin holes, pinned across both arms', stl: assembly/table.stl, colour: '#3cb371', model: {scad: src/tilt9g.scad, set: {part: world, theta: -90, show: table}}}
-- {id: spline_plate, label: Spline plate, note: Pins to the middle of the table; the pan servo's spline presses in, stl: assembly/spline_plate.stl, colour: '#f29a00', model: {scad: src/tilt9g.scad, set: {part: world, theta: -90, show: pan_plate}}}
-- {id: pan_frame, label: Pan frame, note: Holds the pan servo upside down; the camera pins to its top or side, stl: assembly/pan_frame.stl, colour: '#e2dccf', model: {scad: src/tilt9g.scad, set: {part: world, theta: -90, show: pan_frame}}}
-- {id: servo, label: Tilt servo, hardware: true, stl: assembly/servo.stl, colour: '#3b3e41', model: {scad: src/tilt9g.scad, set: {part: world, theta: -90, show: servo}}}
-- {id: pan_servo, label: Pan servo, hardware: true, stl: assembly/pan_servo.stl, colour: '#3b3e41', model: {scad: src/tilt9g.scad, set: {part: world, theta: -90, show: pan_servo}}}
 prints:
 - {title: Frame, set: Tilt, stl: [stl/frame.stl], note: Print 1, model: {scad: src/tilt9g.scad, set: {part: frame}}}
 - {title: Driven arm, set: Tilt, stl: [stl/spline_arm.stl], note: Print 1; the same as the 9 g gripper's, model: {scad: ../../lib/gripper/servo_frame.scad, set: {part: spline_arm, servo: 9g}}}

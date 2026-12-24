@@ -7,10 +7,9 @@ This repository is a System 488 package: the geared gripper, its variants for di
 | Path | What |
 |---|---|
 | `system488.yaml` | The package manifest |
-| `parts/<item>/` | One item each: `system488.yaml`, `README.md` (the page), `DESIGN.md` (intent, measurements, what was tried), `src/`, `stl/` (prints), `assembly/` (each piece in place), `views/`, `photos/` |
+| `parts/<item>/` | One item each: `system488.yaml`, `view.yaml` (what its 3D view shows), `README.md` (the page), `DESIGN.md` (intent, measurements, what was tried), `src/`, `stl/` (prints), `assembly/` (each piece in place), `views/`, `photos/` |
 | `bought/<item>/` | Stand-in models of bought parts the gripper is designed around |
 | `lib/` | OpenSCAD shared by the items: `gripper/` (gears, gear arms and jaws, servo frames, caster post), `lego.scad` (pin holes and axle holes, from Technic.scad), measured `models/` |
-| `make.sh` | Exports every STL from the sources |
 
 ## Items
 
@@ -28,10 +27,13 @@ This repository is a System 488 package: the geared gripper, its variants for di
 ## When you change something
 
 1. Change the source (`src/` or `lib/`), never an STL by hand.
-2. Run `bash make.sh <item>` (OpenSCAD 2026 or later, manifold backend), and for the Cutebot beds `uv run parts/cutebot-pro-gripper/src/plate.py`.
+2. Run `s488 render <item>` (OpenSCAD 2026 or later), and for the Cutebot beds `uv run parts/cutebot-pro-gripper/src/plate.py`.
 3. Update the item's `DESIGN.md` with what changed and why, and `README.md` and `system488.yaml` if what a builder sees changed.
-4. Check that the site can import it: `uv run https://system488.org/tools/check.py`.
+4. Check that the site can import it, with `s488 check`, and that every STL matches its source, with `s488 render --check`.
+5. Look at its page: `s488 pages --serve`. The pages in `_site/` are made, so git ignores them. GitHub makes them again on each push to `main`.
+
+The `s488` command is [s488util](https://github.com/System-488/s488util): `uv tool install git+https://github.com/System-488/s488util`. How an STL is made is in the `model` of its piece or print. What `view.yaml` can say is in [view-format.md](https://github.com/System-488/system488-spec/blob/main/packages/view-format.md).
 
 Write for builders: generic names for generic hardware (friction pin, axle, pin hole, grid unit), numbers with units. Lengths of pins and axles are in grid units.
 
-Shared code is in `lib/gripper/`. A change there changes every item: re-export them all and compare the prints you did not mean to change.
+Shared code is in `lib/gripper/`. A change there changes every item: run `s488 render --check` first, to see which files it changes, then `s488 render`.

@@ -1,0 +1,29 @@
+# How to see this in 3D. The format is packages/view-format.md in the system488-spec repository.
+system488: 1
+axes:
+  y: "Forward, away from the robot, is −Y"
+  z: Up
+pieces:
+  # in place on the robot: the level stance with the can jaws, as on the Gripper robot in photos/
+  - { id: frame, group: Frame, label: 9 g frame, note: "A floor of pin holes with the servo standing on it", stl: assembly/frame.stl, colour: "#8e5bd6",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: frame } } }
+  - { id: block, group: Mount, explode: [0, 45, 0], label: Mount block, note: Pins up into the top plate's front three rows, stl: assembly/block.stl, colour: "#8e5bd6",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: block } } }
+  - { id: post, group: Frame, explode: [0, 0, -50], label: Caster post, note: The level post, stl: assembly/post.stl, colour: "#8e5bd6",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: post } } }
+  - { id: spline_arm, group: Gear arms, explode: [0, -20, -25], label: Driven gear arm, note: Presses onto the servo's spline, stl: assembly/spline_arm.stl, colour: "#c8202a",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: spline_arm } } }
+  - { id: idler_arm, group: Gear arms, explode: [0, -20, -25], label: Idler gear arm, note: Turns on the axle, stl: assembly/idler_arm.stl, colour: "#c8202a",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: idler_arm } } }
+  - { id: can_left, group: Jaws, explode: [20, -60, -25], label: "Can jaw, left", item: parts/gripper-jaws, stl: assembly/left_ext.stl, colour: "#f39a2b",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: left_ext } } }
+  - { id: can_right, group: Jaws, explode: [-20, -60, -25], label: "Can jaw, right", item: parts/gripper-jaws, stl: assembly/right_ext.stl, colour: "#f39a2b",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: right_ext } } }
+  - { id: servo, group: Buy, explode: [0, 0, 45], label: 9 g servo, bought: bought/servo-9g, stl: assembly/servo.stl, colour: "#333333",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: servo } } }
+  - { id: caster, group: Buy, explode: [0, 0, -75], label: EV3 ball caster, bought: bought/ev3-ball-caster, stl: assembly/caster.stl, colour: "#7d858d",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: caster } } }
+  - { id: axle, group: Buy, explode: [0, 0, -50], label: Cross axle, note: 3 units long, hardware: true, stl: assembly/axle.stl, colour: "#222222",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: axle } } }
+  - { id: pins, group: Buy, label: Friction pins, note: 2 units long, hardware: true, stl: assembly/pins.stl, colour: "#444444",
+      model: { scad: src/two_plate.scad, set: { ext: can, stance: level, show: pins } } }

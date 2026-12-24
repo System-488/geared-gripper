@@ -14,13 +14,23 @@ hardware:
   - { item: "Friction pins, 2 units long", count: 4 }
 source: ../../lib/gripper/jaws.scad
 prints:
-  - { title: "Can jaw, left", set: Can, stl: [stl/can_left.stl], count: 1, note: "For a 66 mm drink can; prints flat" }
-  - { title: "Can jaw, right", set: Can, stl: [stl/can_right.stl], count: 1 }
-  - { title: "Cube jaw, left", set: Cube, stl: [stl/cube_left.stl], count: 1, note: "For a 26 mm foam cube; prints on its outer face" }
-  - { title: "Cube jaw, right", set: Cube, stl: [stl/cube_right.stl], count: 1 }
-  - { title: "Low cube jaw, left", set: Low cube, stl: [stl/cube_low_left.stl], count: 1, note: Reaches down to a cube on the floor }
-  - { title: "Low cube jaw, right", set: Low cube, stl: [stl/cube_low_right.stl], count: 1 }
-  - { title: "Short cube jaw, left", set: Short cube, stl: [stl/cube_short_left.stl], count: 1, note: "32 mm tall, for a gripper near the floor" }
-  - { title: "Short cube jaw, right", set: Short cube, stl: [stl/cube_short_right.stl], count: 1 }
-  - { title: "Ball jaw, left", set: Ball, stl: [stl/ball_left.stl], count: 1, note: "For a 40 mm ball; needs supports" }
-  - { title: "Ball jaw, right", set: Ball, stl: [stl/ball_right.stl], count: 1 }
+  - { title: "Can jaw, left", set: Can, stl: [stl/can_left.stl], count: 1, note: "For a 66 mm drink can; prints flat",
+      model: { scad: ../../lib/gripper/jaws.scad, set: { part: print, arm: can, side: -1 } } }
+  - { title: "Can jaw, right", set: Can, stl: [stl/can_right.stl], count: 1,
+      model: { scad: ../../lib/gripper/jaws.scad, set: { part: print, arm: can, side: 1 } } }
+  - { title: "Cube jaw, left", set: Cube, stl: [stl/cube_left.stl], count: 1, note: "For a 26 mm foam cube; prints on its outer face",
+      model: { scad: ../../lib/gripper/jaws.scad, set: { part: print, arm: cube, side: -1 } } }
+  - { title: "Cube jaw, right", set: Cube, stl: [stl/cube_right.stl], count: 1,
+      model: { scad: ../../lib/gripper/jaws.scad, set: { part: print, arm: cube, side: 1 } } }
+  - { title: "Low cube jaw, left", set: Low cube, stl: [stl/cube_low_left.stl], count: 1, note: Reaches down to a cube on the floor,
+      model: { scad: ../../lib/gripper/jaws.scad, set: { part: print, arm: cube_low, side: -1 } } }
+  - { title: "Low cube jaw, right", set: Low cube, stl: [stl/cube_low_right.stl], count: 1,
+      model: { scad: ../../lib/gripper/jaws.scad, set: { part: print, arm: cube_low, side: 1 } } }
+  - { title: "Short cube jaw, left", set: Short cube, stl: [stl/cube_short_left.stl], count: 1, note: "32 mm tall, for a gripper near the floor",
+      model: { scad: ../../lib/gripper/jaws.scad, set: { part: print, arm: cube_short, side: -1 } } }
+  - { title: "Short cube jaw, right", set: Short cube, stl: [stl/cube_short_right.stl], count: 1,
+      model: { scad: ../../lib/gripper/jaws.scad, set: { part: print, arm: cube_short, side: 1 } } }
+  - { title: "Ball jaw, left", set: Ball, stl: [stl/ball_left.stl], count: 1, note: "For a 40 mm ball; needs supports",
+      model: { scad: ../../lib/gripper/jaws.scad, set: { part: print, arm: ball, side: -1 } } }
+  - { title: "Ball jaw, right", set: Ball, stl: [stl/ball_right.stl], count: 1,
+      model: { scad: ../../lib/gripper/jaws.scad, set: { part: print, arm: ball, side: 1 } } }

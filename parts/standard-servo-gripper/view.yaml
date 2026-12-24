@@ -1,0 +1,20 @@
+# How to see this in 3D. The format is packages/view-format.md in the system488-spec repository.
+system488: 1
+axes:
+  x: "Forward, away from the robot, is −X"
+  z: Up
+pieces:
+  - { id: frame, group: Frame, label: Standard servo frame, stl: assembly/frame.stl, colour: "#e8c547",
+      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: frame } } }
+  - { id: spline_arm, group: Gear arms, explode: [0, 0, 35], label: Driven gear arm, note: "Presses onto the servo's spline", stl: assembly/spline_arm.stl, colour: "#f29a00",
+      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: spline_arm } } }
+  - { id: idler_arm, group: Gear arms, explode: [0, 0, 35], label: Idler gear arm, stl: assembly/idler_arm.stl, colour: "#4a7fd0",
+      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: idler_arm } } }
+  - { id: cube_left, group: Jaws, explode: [-50, 10, 35], label: "Cube jaw, left", item: parts/gripper-jaws, stl: assembly/left_ext.stl, colour: "#3cb371",
+      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: left_ext } } }
+  - { id: cube_right, group: Jaws, explode: [-50, -10, 35], label: "Cube jaw, right", item: parts/gripper-jaws, stl: assembly/right_ext.stl, colour: "#3cb371",
+      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: right_ext } } }
+  - { id: servo, group: Buy, explode: [0, 0, -50], label: Standard servo, bought: bought/standard-servo, stl: assembly/servo.stl, colour: "#333333",
+      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: servo } } }
+  - { id: axle, group: Buy, explode: [0, 0, 65], label: Cross axle, note: 2 units long, hardware: true, stl: assembly/axle.stl, colour: "#222222",
+      model: { scad: src/standard.scad, set: { part: assembly, ext: cube, show: axle } } }

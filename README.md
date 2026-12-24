@@ -18,11 +18,13 @@ The [servo tilt-pan head](parts/tilt-pan-9g/) for a small camera is here too, be
 
 Every pair of jaws fits every frame's gear arms.
 
+See them in 3D at [system-488.github.io/geared-gripper](https://system-488.github.io/geared-gripper/).
+
 ## Using this package
 
 Each item's `stl/` folder has its prints, already turned the way they go on the printer. Its `README.md` says what to print and how to put it together.
 
-To change a part, change its OpenSCAD source and run `bash make.sh`. See [AGENTS.md](AGENTS.md).
+To change a part, change its OpenSCAD source and run `s488 render`. `s488 pages --serve` shows each item's page, with its 3D view. See [AGENTS.md](AGENTS.md).
 
 ## Licence
 
